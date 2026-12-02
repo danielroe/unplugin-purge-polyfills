@@ -90,7 +90,7 @@ export default {
 
 ### tsup
 
-In `tsup.config.ts`, register the esbuild adapter with `esbuildPlugins`. Transform mode rewrites imports in matching source files. Include plain `.ts` and `.js` files explicitly so imports in those files are replaced as well.
+tsup leaves packages listed in `dependencies` external by default. In `tsup.config.ts`, add the packages you want to replace to `noExternal` so the esbuild adapter can resolve them. This example replaces both static imports of `is-number` and `import('is-number')`.
 
 ```ts
 import { defineConfig } from 'tsup'
@@ -99,14 +99,14 @@ import { purgePolyfills } from 'unplugin-purge-polyfills'
 export default defineConfig({
   entry: ['src/index.ts'],
   format: ['esm'],
+  noExternal: ['is-number'],
   esbuildPlugins: [
-    purgePolyfills.esbuild({
-      mode: 'transform',
-      include: [/\.[cm]?[jt]sx?$/],
-    }),
+    purgePolyfills.esbuild({}),
   ],
 })
 ```
+
+Keep `abort-controller` external if you use it. Its current replacement can generate self-referential bindings for `AbortController` and `AbortSignal`.
 
 ## Configuration
 
