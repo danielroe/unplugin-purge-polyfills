@@ -88,6 +88,26 @@ export default {
 }
 ```
 
+### tsup
+
+In `tsup.config.ts`, register the esbuild adapter with `esbuildPlugins`. Transform mode rewrites imports in matching source files. Include plain `.ts` and `.js` files explicitly so imports in those files are replaced as well.
+
+```ts
+import { defineConfig } from 'tsup'
+import { purgePolyfills } from 'unplugin-purge-polyfills'
+
+export default defineConfig({
+  entry: ['src/index.ts'],
+  format: ['esm'],
+  esbuildPlugins: [
+    purgePolyfills.esbuild({
+      mode: 'transform',
+      include: [/\.[cm]?[jt]sx?$/],
+    }),
+  ],
+})
+```
+
 ## Configuration
 
 By default this unplugin ships with a wide range of polyfills to get rid of, but you can disable these and add your own by providing a `replacements` object:
