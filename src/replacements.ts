@@ -135,9 +135,9 @@ export const defaultPolyfills: Record<string, Record<string, string>> = {
   },
   // https://github.com/esm-dev/esm.sh/blob/main/server/embed/polyfills
   'abort-controller': {
-    AbortSignal: 'AbortSignal',
-    AbortController: 'AbortController',
-    default: 'AbortController',
+    AbortSignal: 'globalThis.AbortSignal',
+    AbortController: 'globalThis.AbortController',
+    default: 'globalThis.AbortController',
   },
   'array-flatten': {
     default: '(a, d) => a.flat(typeof d < "u" ? d : Infinity)',
