@@ -88,6 +88,24 @@ export default {
 }
 ```
 
+### tsup
+
+tsup leaves packages listed in `dependencies` external by default. In `tsup.config.ts`, add the packages you want to replace to `noExternal` so the esbuild adapter can resolve them. This example replaces both static imports of `is-negative-zero` and `import('is-negative-zero')`.
+
+```ts
+import { defineConfig } from 'tsup'
+import { purgePolyfills } from 'unplugin-purge-polyfills'
+
+export default defineConfig({
+  entry: ['src/index.ts'],
+  format: ['esm'],
+  noExternal: ['is-negative-zero'],
+  esbuildPlugins: [
+    purgePolyfills.esbuild({}),
+  ],
+})
+```
+
 ## Configuration
 
 By default this unplugin ships with a wide range of polyfills to get rid of, but you can disable these and add your own by providing a `replacements` object:

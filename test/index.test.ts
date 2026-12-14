@@ -37,6 +37,19 @@ describe('unplugin-purge-polyfills', () => {
     `)
   })
 
+  it.each(['load', 'transform'] as const)('uses the native abort constructors in %s mode', async (mode) => {
+    const code = mode === 'load'
+      ? await load('abort-controller')
+      : await transform(`
+          import AbortController, { AbortController as NamedController, AbortSignal } from 'abort-controller';
+          export { AbortController as default, NamedController as AbortController, AbortSignal };
+        `)
+    const replacement = await import(`data:text/javascript,${encodeURIComponent(code!)}`)
+    expect(replacement.default).toBe(globalThis.AbortController)
+    expect(replacement.AbortController).toBe(globalThis.AbortController)
+    expect(replacement.AbortSignal).toBe(globalThis.AbortSignal)
+  })
+
   it('does not duplicate polyfills', async () => {
     const bundle = await rollup({
       input: 'entry.js',
